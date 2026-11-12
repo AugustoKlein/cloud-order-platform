@@ -15,40 +15,6 @@ Services communicate through AWS SQS, while PostgreSQL stores application data.
 
 ### Architecture Diagram
 
-```mermaid
-flowchart TD
-    Client[Client]
-    ALB[AWS Application Load Balancer]
-
-    subgraph AWS["AWS Cloud"]
-        subgraph ECS["Amazon ECS - Fargate"]
-            API[Order API<br/>Spring Boot]
-            Worker[Notification Worker<br/>NestJS]
-            Publisher[Outbox Publisher]
-        end
-
-        DB[(Amazon RDS<br/>PostgreSQL)]
-        SQS[Amazon SQS]
-        DLQ[Amazon SQS<br/>Dead Letter Queue]
-        ECR[Amazon ECR]
-        CW[Amazon CloudWatch]
-    end
-
-    Client -->|HTTPS| ALB
-    ALB --> API
-    API -->|Create Order + Outbox Event| DB
-    DB -->|Read Pending Events| Publisher
-    Publisher -->|Publish Events| SQS
-    SQS -->|Consume Events| Worker
-    Worker -->|Process Notification| Worker
-    SQS -->|Repeated Failures| DLQ
-
-    API -.-> CW
-    Worker -.-> CW
-    Publisher -.-> CW
-    ECR -.->|Container Images| ECS
-```
-
 ### Key Components
 
 | Component | Responsibility |
