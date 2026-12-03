@@ -12,3 +12,6 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+  docker:
+    compose:
+      file: ./services/order-api/compose.yaml

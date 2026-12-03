@@ -46,7 +46,7 @@ public class OrderService {
         Order order = getOrThrow(id);
         validateTransition(order.getStatus(), newStatus);
         order.setStatus(newStatus);
-        return OrderResponse.from(order); // dirty checking persists it
+        return OrderResponse.from(order);
     }
 
     private Order getOrThrow(Long id) {
