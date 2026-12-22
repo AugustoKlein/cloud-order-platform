@@ -1,4 +1,6 @@
-# Cloud Order Platform ☁️
+# Cloud Order Platform
+
+> 🚧 **Work in Progress:** This project is currently under active development.
 
 A cloud-native order management platform built with Java, Spring Boot, Node.js, NestJS, and AWS.
 
